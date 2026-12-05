@@ -1,0 +1,31 @@
+# CMake build output (also holds FetchContent deps: glfw, RmlUi, freetype)
+/build/
+/out/
+CMakeUserPresets.json
+
+# clangd index (Zed)
+/.cache/
+compile_commands.json
+
+# Binaries / MSVC artifacts
+*.exe
+*.obj
+*.lib
+*.pdb
+*.ilk
+*.exp
+*.idb
+
+# Editors / IDE
+.vs/
+.vscode/
+.idea/
+.zed/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Local Claude Code settings
+.claude/settings.local.json

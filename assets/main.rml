@@ -1,0 +1,167 @@
+<rml>
+<head>
+	<title>GameRP Launcher</title>
+	<link type="text/rcss" href="style.rcss"/>
+</head>
+<body data-model="launcher">
+<div id="app" data-class-dark="theme == 'dark'" data-class-light="theme == 'light'">
+
+	<div id="bg"><div class="glow g1"></div><div class="glow g2"></div></div>
+
+	<!-- top navigation -->
+	<div id="topnav">
+		<div class="brand"><div class="brand-mark"></div><div class="brand-name">GAMERP</div></div>
+		<div class="nav" data-class-active="page == 'home'" data-event-click="setPage('home')"><div>{{ lang | tru('nav_home') }}</div></div>
+		<div class="nav" data-class-active="page == 'servers'" data-event-click="setPage('servers')"><div>{{ lang | tru('nav_servers') }}</div></div>
+		<div class="nav" data-class-active="page == 'forum'" data-event-click="setPage('forum')"><div>{{ lang | tru('nav_forum') }}</div></div>
+		<div class="nav" data-class-active="page == 'support'" data-event-click="setPage('support')"><div>{{ lang | tru('nav_support') }}</div></div>
+		<div class="nav" data-class-active="page == 'settings'" data-event-click="setPage('settings')"><div>{{ lang | tru('nav_settings') }}</div></div>
+		<div class="spacer"></div>
+		<!-- quick switches, same actions as on the settings page -->
+		<!-- the button shows what you switch TO: EN while Russian is active, a sun while dark is active -->
+		<div class="pill lang" data-event-click="setLang(lang == 'ru' ? 'en' : 'ru')"><div>{{ lang == 'ru' ? 'EN' : 'RU' }}</div></div>
+		<div class="pill icon" data-if="theme == 'dark'" data-event-click="setTheme('light')">
+			<div class="ic"><div class="core"></div><div class="ray ra"></div><div class="ray rb"></div><div class="ray rc"></div><div class="ray rd"></div><div class="ray re"></div><div class="ray rf"></div><div class="ray rg"></div><div class="ray rh"></div></div>
+		</div>
+		<div class="pill icon" data-if="theme == 'light'" data-event-click="setTheme('dark')">
+			<div class="ic"><div class="disc"></div><div class="cut"></div></div>
+		</div>
+	</div>
+
+	<div id="main">
+
+		<!-- HOME -->
+		<div class="page" data-class-hidden="page != 'home'">
+			<div class="hero">
+				<div class="hero-left">
+					<div class="eyebrow">// {{ lang | tru('selected_server') }}</div>
+					<div class="hero-name">{{ sel_name }}</div>
+					<div class="hero-desc">{{ sel_desc }}</div>
+					<div class="chips">
+						<div class="chip"><div class="live"></div><div>{{ lang | tru('st_online') }}</div></div>
+						<div class="chip"><div>v{{ sel_version }}</div></div>
+					</div>
+				</div>
+				<div class="hero-right">
+					<div class="stat-label">{{ lang | tr('players_online') }}</div>
+					<div class="stat-num">{{ sel_online }}</div>
+					<div class="stat-sub">/ {{ sel_max }}</div>
+				</div>
+			</div>
+			<div class="cta">
+				<div class="btn-play" data-event-click="play()"><div>{{ lang | tru('play') }}</div><div class="arr">→</div></div>
+				<div class="btn-ghost" data-event-click="setPage('servers')"><div>{{ lang | tru('change_server') }}</div></div>
+			</div>
+			<div class="notice" data-if="played">{{ lang | tr('play_stub') }}</div>
+			<div class="section">{{ lang | tru('quick') }}</div>
+			<div class="minis">
+				<div class="mini" data-class-selected="selected == 0" data-event-click="selectServer(0)">
+					<div class="mini-top"><div class="dot"></div><div class="mini-name">{{ servers[0].name }}</div></div>
+					<div class="mini-meta">{{ servers[0].online }} / {{ servers[0].max }}</div>
+					<div class="s-bar"><div class="s-fill" data-style-width="servers[0].fill"></div></div>
+				</div>
+				<div class="mini" data-class-selected="selected == 1" data-event-click="selectServer(1)">
+					<div class="mini-top"><div class="dot"></div><div class="mini-name">{{ servers[1].name }}</div></div>
+					<div class="mini-meta">{{ servers[1].online }} / {{ servers[1].max }}</div>
+					<div class="s-bar"><div class="s-fill" data-style-width="servers[1].fill"></div></div>
+				</div>
+				<div class="mini" data-class-selected="selected == 2" data-event-click="selectServer(2)">
+					<div class="mini-top"><div class="dot"></div><div class="mini-name">{{ servers[2].name }}</div></div>
+					<div class="mini-meta">{{ servers[2].online }} / {{ servers[2].max }}</div>
+					<div class="s-bar"><div class="s-fill" data-style-width="servers[2].fill"></div></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- SERVERS -->
+		<div class="page" data-class-hidden="page != 'servers'">
+			<div class="h1">{{ lang | tru('nav_servers') }}</div>
+			<div class="sub">{{ lang | tr('servers_sub') }}</div>
+			<div class="list">
+				<div class="server" data-class-selected="selected == 0" data-event-click="selectServer(0)">
+					<div class="dot"></div>
+					<div class="s-info">
+						<div class="s-name">{{ servers[0].name }}</div>
+						<div class="s-desc">{{ lang == 'en' ? servers[0].desc_en : servers[0].desc_ru }}</div>
+					</div>
+					<div class="s-load">
+						<div class="s-online">{{ servers[0].online }} / {{ servers[0].max }}</div>
+						<div class="s-bar"><div class="s-fill" data-style-width="servers[0].fill"></div></div>
+					</div>
+					<div class="s-slot"><div class="s-badge" data-class-hidden="selected != 0"><div>{{ lang | tru('selected_badge') }}</div></div></div>
+				</div>
+				<div class="server" data-class-selected="selected == 1" data-event-click="selectServer(1)">
+					<div class="dot"></div>
+					<div class="s-info">
+						<div class="s-name">{{ servers[1].name }}</div>
+						<div class="s-desc">{{ lang == 'en' ? servers[1].desc_en : servers[1].desc_ru }}</div>
+					</div>
+					<div class="s-load">
+						<div class="s-online">{{ servers[1].online }} / {{ servers[1].max }}</div>
+						<div class="s-bar"><div class="s-fill" data-style-width="servers[1].fill"></div></div>
+					</div>
+					<div class="s-slot"><div class="s-badge" data-class-hidden="selected != 1"><div>{{ lang | tru('selected_badge') }}</div></div></div>
+				</div>
+				<div class="server" data-class-selected="selected == 2" data-event-click="selectServer(2)">
+					<div class="dot"></div>
+					<div class="s-info">
+						<div class="s-name">{{ servers[2].name }}</div>
+						<div class="s-desc">{{ lang == 'en' ? servers[2].desc_en : servers[2].desc_ru }}</div>
+					</div>
+					<div class="s-load">
+						<div class="s-online">{{ servers[2].online }} / {{ servers[2].max }}</div>
+						<div class="s-bar"><div class="s-fill" data-style-width="servers[2].fill"></div></div>
+					</div>
+					<div class="s-slot"><div class="s-badge" data-class-hidden="selected != 2"><div>{{ lang | tru('selected_badge') }}</div></div></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- FORUM (stub) -->
+		<div class="page" data-class-hidden="page != 'forum'">
+			<div class="h1">{{ lang | tru('nav_forum') }}</div>
+			<div class="stub">
+				<div class="stub-orb"><div class="stub-dot"></div></div>
+				<div class="stub-title">{{ lang | tru('soon') }}</div>
+				<div class="sub">{{ lang | tr('forum_text') }}</div>
+			</div>
+		</div>
+
+		<!-- SUPPORT (stub) -->
+		<div class="page" data-class-hidden="page != 'support'">
+			<div class="h1">{{ lang | tru('nav_support') }}</div>
+			<div class="stub">
+				<div class="stub-orb"><div class="stub-dot"></div></div>
+				<div class="stub-title">{{ lang | tru('soon') }}</div>
+				<div class="sub">{{ lang | tr('support_text') }}</div>
+			</div>
+		</div>
+
+		<!-- SETTINGS -->
+		<div class="page" data-class-hidden="page != 'settings'">
+			<div class="h1">{{ lang | tru('nav_settings') }}</div>
+			<div class="row">
+				<div class="row-text">
+					<div class="row-title">{{ lang | tru('theme') }}</div>
+					<div class="sub">{{ lang | tr('theme_hint') }}</div>
+				</div>
+				<div class="seg">
+					<div class="seg-item" data-class-on="theme == 'dark'" data-event-click="setTheme('dark')"><div>{{ lang | tru('theme_dark') }}</div></div>
+					<div class="seg-item" data-class-on="theme == 'light'" data-event-click="setTheme('light')"><div>{{ lang | tru('theme_light') }}</div></div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="row-text">
+					<div class="row-title">{{ lang | tru('language') }}</div>
+					<div class="sub">{{ lang | tr('language_hint') }}</div>
+				</div>
+				<div class="seg">
+					<div class="seg-item" data-class-on="lang == 'ru'" data-event-click="setLang('ru')"><div>РУССКИЙ</div></div>
+					<div class="seg-item" data-class-on="lang == 'en'" data-event-click="setLang('en')"><div>ENGLISH</div></div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+</body>
+</rml>
